@@ -26,11 +26,6 @@
     "dns": {
         "servers": [
             {
-                "tag": "boot_dns",
-                "type": "udp",
-                "server": "119.29.29.29"
-            },
-            {
                 "tag": "proxy_dns",
                 "type": "https",
                 "server": "8.8.8.8",
@@ -39,9 +34,7 @@
             {
                 "tag": "cn_dns",
                 "type": "https",
-                "server": "doh.pub",
-                "path": "/dns-query",
-                "domain_resolver": "boot_dns"
+                "server": "223.5.5.5"
             }
         ],
         "rules": [
@@ -64,7 +57,7 @@
                 "server": "proxy_dns"
             },
             {
-                "domain_suffix": [ "googleapis.cn" ],
+                "domain_suffix": [ "googleapis.cn", "push.apple.com" ],
                 "server": "proxy_dns"
             },
             {
@@ -73,7 +66,7 @@
                 "action": "route",
                 "rules": [
                     {
-                        "domain_suffix": [ "ileidian.com" ]
+                        "domain_suffix": [ "ileidian.com", "ghfast.top", "ottiptv.cc", "pc528.net", "tracker.m-team.cc" ]
                     },
                     {
                         "rule_set": "cnsite"
@@ -96,16 +89,7 @@
             "auto_route": true,
             "route_exclude_address": [ "10.0.0.0/8", "100.64.0.0/10", "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.168.0.0/16" ],
             "strict_route": true,
-            "dns_mode": "hijack",
-            "platform": {
-                "http_proxy": {
-                    "enabled": true,
-                    "server": "127.0.0.1",
-                    "server_port": 7890,
-                    "bypass_domain": [ ],
-                    "match_domain": [ ]
-                }
-            }
+            "dns_mode": "hijack"
         },
         {
             "type": "mixed",
@@ -343,7 +327,7 @@
                 "outbound": "Direct-Out"
             },
             {
-                "domain_suffix": [ "ileidian.com", "ghfast.top", "ottiptv.cc", "xiuxitong.com", "pc528.net", "tracker.m-team.cc" ],
+                "domain_suffix": [ "ileidian.com", "ghfast.top", "ottiptv.cc", "pc528.net", "tracker.m-team.cc" ],
                 "action": "route",
                 "outbound": "Direct-Out"
             },
